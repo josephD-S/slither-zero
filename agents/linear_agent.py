@@ -4,6 +4,7 @@ import time
 import matplotlib.pyplot as plt
 
 class LinearREINFORCEAgent:
+    # REINFORCE with Baseline
     def __init__(self, env, alpha_w, alpha_t, gamma, episodes, rng):
         self.env = env
         self.env.reset(seed=0) # first life: builds the whole arena
@@ -85,8 +86,6 @@ class LinearREINFORCEAgent:
                 self.w += self.alpha_w * TD * state # Linear so grads just the state vector
                 self.theta += self.alpha_t * TD * self.compute_ln_pi(state, action) # No gamma^t 
             
-            
-
         return total_rewards
     
 
